@@ -99,17 +99,30 @@ export function SessionList({
           ))}
         </div>
       ) : visible.length === 0 ? (
-        <div className="mt-5 rounded-2xl border border-dashed border-white/10 px-6 py-10 text-center">
-          <p className="font-display text-xl text-paper">
-            {filtering ? `Nadie está estudiando en ${myUniversity} en este momento.` : 'Nadie está estudiando en este momento.'}
+        <div className="mt-5 rounded-3xl border border-dashed border-lamp/25 bg-[radial-gradient(80%_60%_at_50%_0%,rgb(255_193_69/0.08),transparent)] px-6 py-10 text-center">
+          <img src="/favicon.svg" alt="" width={56} height={56} className="mx-auto size-14 rounded-2xl" />
+          <p className="mt-5 font-display text-2xl font-semibold text-paper">
+            {filtering ? `Todavía nadie estudia en ${myUniversity}.` : 'Todavía nadie está estudiando.'}
           </p>
-          <p className="mt-2 text-dim">Publica tu sesión y sé la primera luz encendida.</p>
+          <p className="mx-auto mt-2 max-w-xs text-dim">
+            Publica la primera sesión: di qué estudias y dónde, y quien esté cerca podrá unirse.
+          </p>
+          <button
+            onClick={() => {
+              const field = document.getElementById('subject')
+              field?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+              field?.focus({ preventScroll: true })
+            }}
+            className="mt-6 rounded-2xl bg-lamp px-6 py-3 text-lg font-bold text-ink shadow-[0_8px_30px_-10px_rgb(255_193_69/0.6)] transition hover:bg-lamp-deep active:scale-[0.99]"
+          >
+            Publicar la primera sesión
+          </button>
           {filtering && elsewhere > 0 && (
             <button
               onClick={() => onShowAllChange(true)}
-              className="mt-4 rounded-xl border border-white/15 px-4 py-2 font-semibold text-paper transition hover:border-lamp/50 hover:text-lamp"
+              className="mt-4 block w-full text-center font-semibold text-dim underline-offset-4 transition hover:text-lamp hover:underline"
             >
-              {elsewhere === 1 ? 'Ver 1 sesión en otra universidad' : `Ver ${elsewhere} sesiones en otras universidades`}
+              {elsewhere === 1 ? 'O mira 1 sesión en otra universidad' : `O mira ${elsewhere} sesiones en otras universidades`}
             </button>
           )}
         </div>
