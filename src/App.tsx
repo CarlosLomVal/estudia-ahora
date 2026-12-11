@@ -5,6 +5,7 @@ import { PublishForm } from './components/PublishForm'
 import { SessionList } from './components/SessionList'
 import { useAuth } from './hooks/useAuth'
 import { useLocalStorage } from './hooks/useLocalStorage'
+import { usePlaceSuggestions } from './hooks/usePlaceSuggestions'
 import { useStudySessions } from './hooks/useStudySessions'
 import { DEFAULT_UNIVERSITY } from './lib/universities'
 
@@ -33,6 +34,7 @@ function Home({ session, displayName, onRename }: HomeProps) {
   const { sessions, loading, error, publish, join, leave, end } = useStudySessions(userId)
   // La universidad elegida se recuerda entre visitas.
   const [university, setUniversity] = useLocalStorage('estudia-ahora:universidad', DEFAULT_UNIVERSITY as string)
+  const placeSuggestions = usePlaceSuggestions(university, sessions)
 
   return (
     <div className="min-h-dvh">
@@ -51,6 +53,7 @@ function Home({ session, displayName, onRename }: HomeProps) {
         <PublishForm
           university={university}
           onUniversityChange={setUniversity}
+          placeSuggestions={placeSuggestions}
           onPublish={(input) => publish(input, displayName)}
         />
 

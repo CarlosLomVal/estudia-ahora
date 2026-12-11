@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import type { NewSession } from '../hooks/useStudySessions'
+import { matchPlaces } from '../hooks/usePlaceSuggestions'
 import { OTHER, UNIVERSITIES, isListedUniversity } from '../lib/universities'
 
 const DURATIONS = [
@@ -11,13 +12,14 @@ const DURATIONS = [
 type Props = {
   university: string
   onUniversityChange: (university: string) => void
+  placeSuggestions: string[]
   onPublish: (input: NewSession) => Promise<void>
 }
 
 const fieldClass =
   'mt-1.5 w-full rounded-xl border border-white/10 bg-shelf-2 px-4 py-3 text-lg text-paper placeholder:text-dim/60 outline-none transition focus:border-lamp/70 focus:ring-2 focus:ring-lamp/25'
 
-export function PublishForm({ university, onUniversityChange, onPublish }: Props) {
+export function PublishForm({ university, onUniversityChange, placeSuggestions, onPublish }: Props) {
   const [subject, setSubject] = useState('')
   const [place, setPlace] = useState('')
   const [minutes, setMinutes] = useState(60)
@@ -27,6 +29,8 @@ export function PublishForm({ university, onUniversityChange, onPublish }: Props
 
   // "Otra": al volver, si la universidad recordada no está en la lista, se abre el texto libre.
   const [isOther, setIsOther] = useState(() => !isListedUniversity(university))
+
+  const matches = matchPlaces(placeSuggestions, place)
 
   const canSubmit = subject.trim() !== '' && university.trim() !== '' && place.trim() !== '' && !sending
 
@@ -112,9 +116,12 @@ export function PublishForm({ university, onUniversityChange, onPublish }: Props
           )}
         </div>
 
-        <label className="block">
-          <span className="text-sm font-semibold text-dim">Edificio o lugar</span>
+        <div>
+          <label htmlFor="place" className="text-sm font-semibold text-dim">
+            Edificio o lugar
+          </label>
           <input
+            id="place"
             value={place}
             onChange={(e) => setPlace(e.target.value)}
             maxLength={80}
@@ -122,7 +129,27 @@ export function PublishForm({ university, onUniversityChange, onPublish }: Props
             autoComplete="off"
             className={fieldClass}
           />
-        </label>
+          {matches.length > 0 && (
+            <div className="mt-2">
+              <p id="place-hint" className="text-sm text-dim">
+                {place.trim() ? 'Coincide con lugares ya usados' : `Lugares ya usados en ${university.trim()}`}
+              </p>
+              <ul aria-describedby="place-hint" className="mt-1.5 flex flex-wrap gap-2">
+                {matches.map((p) => (
+                  <li key={p}>
+                    <button
+                      type="button"
+                      onClick={() => setPlace(p)}
+                      className="rounded-full border border-white/10 bg-shelf-2 px-3 py-1.5 text-sm text-paper transition hover:border-lamp/50 hover:text-lamp"
+                    >
+                      {p}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
 
         <fieldset>
           <legend className="text-sm font-semibold text-dim">Me quedo</legend>
