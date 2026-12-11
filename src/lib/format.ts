@@ -1,3 +1,4 @@
+import type { StudySession } from '../hooks/useStudySessions'
 import { normalizeText } from './universities'
 
 // Color propio por materia: la misma materia siempre tiene el mismo color,
@@ -30,4 +31,14 @@ export function formatRemaining(endsAt: Date, now: Date) {
 
 export function formatClock(date: Date) {
   return date.toLocaleTimeString('es-MX', { hour: 'numeric', minute: '2-digit' })
+}
+
+/** Personas distintas estudiando: quienes publicaron más quienes se unieron (sin contar dos veces). */
+export function countPeople(sessions: StudySession[]) {
+  const people = new Set<string>()
+  for (const s of sessions) {
+    people.add(s.user_id)
+    for (const p of s.participants) people.add(p.user_id)
+  }
+  return people.size
 }

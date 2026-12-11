@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { useNow } from '../hooks/useNow'
 import type { StudySession } from '../hooks/useStudySessions'
 import { sameUniversity } from '../lib/universities'
+import { countPeople } from '../lib/format'
+import { LiveCount } from './LiveCount'
 import { SessionCard } from './SessionCard'
 
 type Props = {
@@ -46,20 +48,15 @@ export function SessionList({
 
   return (
     <section aria-labelledby="estudiando-ahora" className="mt-12">
-      <div className="flex items-baseline justify-between gap-3">
-        <h2 id="estudiando-ahora" className="font-display text-3xl font-semibold text-paper">
-          Estudiando ahora
-        </h2>
-        {!loading && visible.length > 0 && (
-          <span className="flex items-center gap-2 text-sm text-dim">
-            <span aria-hidden className="relative flex size-2">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-lamp opacity-60" />
-              <span className="relative inline-flex size-2 rounded-full bg-lamp" />
-            </span>
-            En vivo
-          </span>
-        )}
-      </div>
+      <h2 id="estudiando-ahora" className="font-display text-3xl font-semibold text-paper">
+        Estudiando ahora
+      </h2>
+
+      {!loading && visible.length > 0 && (
+        <div className="mt-3">
+          <LiveCount count={countPeople(visible)} where={filtering ? ` en ${myUniversity}` : ''} />
+        </div>
+      )}
 
       {myUniversity && (
         <div role="group" aria-label="Qué sesiones mostrar" className="mt-4 flex gap-1 rounded-2xl bg-shelf p-1">
