@@ -13,6 +13,7 @@ export type StudySession = {
   user_id: string
   display_name: string
   subject: string
+  university: string | null
   place: string
   ends_at: string
   note: string | null
@@ -24,6 +25,7 @@ type SessionRow = Omit<StudySession, 'participants'>
 
 export type NewSession = {
   subject: string
+  university: string
   place: string
   minutes: number
   note: string
@@ -120,6 +122,7 @@ export function useStudySessions(userId: string) {
       .insert({
         display_name: displayName,
         subject: input.subject.trim(),
+        university: input.university.trim().replace(/\s+/g, ' '),
         place: input.place.trim(),
         ends_at: endsAt.toISOString(),
         note: input.note.trim() || null,

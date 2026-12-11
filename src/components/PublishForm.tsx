@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import type { NewSession } from '../hooks/useStudySessions'
+import { OTHER, UNIVERSITIES, isListedUniversity } from '../lib/universities'
 
 const DURATIONS = [
   { minutes: 30, label: '30 min' },
@@ -8,13 +9,15 @@ const DURATIONS = [
 ]
 
 type Props = {
+  university: string
+  onUniversityChange: (university: string) => void
   onPublish: (input: NewSession) => Promise<void>
 }
 
 const fieldClass =
   'mt-1.5 w-full rounded-xl border border-white/10 bg-shelf-2 px-4 py-3 text-lg text-paper placeholder:text-dim/60 outline-none transition focus:border-lamp/70 focus:ring-2 focus:ring-lamp/25'
 
-export function PublishForm({ onPublish }: Props) {
+export function PublishForm({ university, onUniversityChange, onPublish }: Props) {
   const [subject, setSubject] = useState('')
   const [place, setPlace] = useState('')
   const [minutes, setMinutes] = useState(60)
@@ -22,7 +25,10 @@ export function PublishForm({ onPublish }: Props) {
   const [sending, setSending] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  const canSubmit = subject.trim() !== '' && place.trim() !== '' && !sending
+  // "Otra": al volver, si la universidad recordada no está en la lista, se abre el texto libre.
+  const [isOther, setIsOther] = useState(() => !isListedUniversity(university))
+
+  const canSubmit = subject.trim() !== '' && university.trim() !== '' && place.trim() !== '' && !sending
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault()
@@ -30,7 +36,7 @@ export function PublishForm({ onPublish }: Props) {
     setSending(true)
     setError(null)
     try {
-      await onPublish({ subject, place, minutes, note })
+      await onPublish({ subject, university, place, minutes, note })
       setSubject('')
       setPlace('')
       setNote('')
@@ -62,8 +68,52 @@ export function PublishForm({ onPublish }: Props) {
           />
         </label>
 
+        <div>
+          <label htmlFor="university" className="text-sm font-semibold text-dim">
+            Universidad
+          </label>
+          <div className="relative">
+            <select
+              id="university"
+              value={isOther ? OTHER : university}
+              onChange={(e) => {
+                const other = e.target.value === OTHER
+                setIsOther(other)
+                onUniversityChange(other ? '' : e.target.value)
+              }}
+              className={`${fieldClass} appearance-none pr-10`}
+            >
+              {UNIVERSITIES.map((u) => (
+                <option key={u} value={u}>
+                  {u}
+                </option>
+              ))}
+              <option value={OTHER}>Otra</option>
+            </select>
+            <svg
+              aria-hidden
+              viewBox="0 0 20 20"
+              className="pointer-events-none absolute top-1/2 right-4 mt-0.75 size-4 -translate-y-1/2 fill-dim"
+            >
+              <path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z" />
+            </svg>
+          </div>
+          {isOther && (
+            <input
+              autoFocus
+              aria-label="Nombre de tu universidad"
+              value={university}
+              onChange={(e) => onUniversityChange(e.target.value)}
+              maxLength={80}
+              placeholder="Escribe el nombre de tu universidad"
+              autoComplete="off"
+              className={fieldClass}
+            />
+          )}
+        </div>
+
         <label className="block">
-          <span className="text-sm font-semibold text-dim">Dónde</span>
+          <span className="text-sm font-semibold text-dim">Edificio o lugar</span>
           <input
             value={place}
             onChange={(e) => setPlace(e.target.value)}

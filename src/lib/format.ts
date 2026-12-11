@@ -1,3 +1,5 @@
+import { normalizeText } from './universities'
+
 // Color propio por materia: la misma materia siempre tiene el mismo color,
 // la publique quien la publique ("Cálculo" y "calculo " cuentan igual).
 const SUBJECT_COLORS = [
@@ -10,18 +12,9 @@ const SUBJECT_COLORS = [
   '#6fd0f5', // cielo
 ]
 
-function normalize(text: string) {
-  return text
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .trim()
-    .replace(/\s+/g, ' ')
-}
-
 export function subjectColor(subject: string) {
   let hash = 0
-  for (const char of normalize(subject)) {
+  for (const char of normalizeText(subject)) {
     hash = (hash * 31 + char.charCodeAt(0)) >>> 0
   }
   return SUBJECT_COLORS[hash % SUBJECT_COLORS.length]

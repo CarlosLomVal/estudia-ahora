@@ -4,7 +4,9 @@ import { NameScreen } from './components/NameScreen'
 import { PublishForm } from './components/PublishForm'
 import { SessionList } from './components/SessionList'
 import { useAuth } from './hooks/useAuth'
+import { useLocalStorage } from './hooks/useLocalStorage'
 import { useStudySessions } from './hooks/useStudySessions'
+import { DEFAULT_UNIVERSITY } from './lib/universities'
 
 function App() {
   const { session, loading, displayName, signIn, updateName } = useAuth()
@@ -29,6 +31,8 @@ type HomeProps = {
 function Home({ session, displayName, onRename }: HomeProps) {
   const userId = session.user.id
   const { sessions, loading, error, publish, join, leave, end } = useStudySessions(userId)
+  // La universidad elegida se recuerda entre visitas.
+  const [university, setUniversity] = useLocalStorage('estudia-ahora:universidad', DEFAULT_UNIVERSITY as string)
 
   return (
     <div className="min-h-dvh">
@@ -44,7 +48,11 @@ function Home({ session, displayName, onRename }: HomeProps) {
           </p>
         </section>
 
-        <PublishForm onPublish={(input) => publish(input, displayName)} />
+        <PublishForm
+          university={university}
+          onUniversityChange={setUniversity}
+          onPublish={(input) => publish(input, displayName)}
+        />
 
         <SessionList
           sessions={sessions}
