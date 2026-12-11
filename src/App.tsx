@@ -3,6 +3,7 @@ import { Header } from './components/Header'
 import { NameScreen } from './components/NameScreen'
 import { PublishForm } from './components/PublishForm'
 import { SessionList } from './components/SessionList'
+import { ShareButton } from './components/ShareButton'
 import { useAuth } from './hooks/useAuth'
 import { useLocalStorage } from './hooks/useLocalStorage'
 import { usePlaceSuggestions } from './hooks/usePlaceSuggestions'
@@ -49,6 +50,9 @@ function Home({ session, displayName, onRename }: HomeProps) {
           <p className="mt-3 max-w-md text-xl leading-snug text-dim">
             Publica qué estudias y dónde. Alguien se une en segundos.
           </p>
+          <div className="mt-5">
+            <ShareButton />
+          </div>
         </section>
 
         <PublishForm

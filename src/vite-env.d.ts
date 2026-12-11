@@ -3,6 +3,8 @@
 interface ImportMetaEnv {
   readonly VITE_SUPABASE_URL: string
   readonly VITE_SUPABASE_ANON_KEY: string
+  /** URL pública de la app para el QR (opcional). */
+  readonly VITE_PUBLIC_URL?: string
 }
 
 interface ImportMeta {
