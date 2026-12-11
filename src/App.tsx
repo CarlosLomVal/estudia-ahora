@@ -35,6 +35,7 @@ function Home({ session, displayName, onRename }: HomeProps) {
   // La universidad elegida se recuerda entre visitas.
   const [university, setUniversity] = useLocalStorage('estudia-ahora:universidad', DEFAULT_UNIVERSITY as string)
   const placeSuggestions = usePlaceSuggestions(university, sessions)
+  const [showAll, setShowAll] = useLocalStorage('estudia-ahora:todas-las-universidades', false)
 
   return (
     <div className="min-h-dvh">
@@ -62,6 +63,9 @@ function Home({ session, displayName, onRename }: HomeProps) {
           loading={loading}
           error={error}
           userId={userId}
+          university={university}
+          showAll={showAll}
+          onShowAllChange={setShowAll}
           onJoin={(id) => join(id, displayName)}
           onLeave={leave}
           onEnd={end}

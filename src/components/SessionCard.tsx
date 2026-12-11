@@ -72,7 +72,14 @@ export function SessionCard({ session, userId, now, fresh, onJoin, onLeave, onEn
           <svg aria-hidden viewBox="0 0 20 20" className="mt-1 size-4 shrink-0 fill-dim">
             <path d="M10 1.5a6 6 0 0 0-6 6c0 4.3 5.1 10.2 5.4 10.5a.8.8 0 0 0 1.2 0c.3-.3 5.4-6.2 5.4-10.5a6 6 0 0 0-6-6Zm0 8.3a2.3 2.3 0 1 1 0-4.6 2.3 2.3 0 0 1 0 4.6Z" />
           </svg>
-          <span className="break-words">{session.place}</span>
+          <span className="break-words">
+            {session.place}
+            {session.university && (
+              <span className="ml-2 inline-block rounded-md bg-white/[0.07] px-1.5 py-0.5 align-[0.1em] text-sm font-semibold text-dim">
+                {session.university}
+              </span>
+            )}
+          </span>
         </p>
 
         <p className="mt-1 text-dim">
