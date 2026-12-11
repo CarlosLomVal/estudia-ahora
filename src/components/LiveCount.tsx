@@ -15,7 +15,7 @@ export function LiveCount({ count, where = '', size = 'md' }: Props) {
   return (
     <p
       aria-live="polite"
-      className={`flex items-center ${big ? 'gap-5 text-4xl' : 'gap-3 text-lg'} text-dim`}
+      className={`flex items-center ${big ? 'gap-5 text-4xl whitespace-nowrap' : 'gap-3 text-lg'} text-dim`}
     >
       <span aria-hidden className={`relative flex shrink-0 ${big ? 'size-5' : 'size-2.5'}`}>
         <span className="absolute inline-flex size-full animate-ping rounded-full bg-lamp opacity-60" />

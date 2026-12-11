@@ -15,6 +15,7 @@
 
   --animate-lamp-on: lamp-on 1.6s ease-out both;
   --animate-pop: pop 0.45s ease-out;
+  --animate-toast-in: toast-in 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
 
   @keyframes lamp-on {
     0% {
@@ -29,6 +30,17 @@
     }
     100% {
       box-shadow: 0 0 0 1px rgb(255 193 69 / 0), 0 0 48px -6px rgb(255 193 69 / 0);
+    }
+  }
+
+  @keyframes toast-in {
+    0% {
+      opacity: 0;
+      transform: translateX(2.5rem) scale(0.96);
+    }
+    100% {
+      opacity: 1;
+      transform: none;
     }
   }
 
