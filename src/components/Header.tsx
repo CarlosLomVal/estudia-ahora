@@ -6,6 +6,15 @@ type Props = {
   onRename: (name: string) => Promise<void>
 }
 
+export function Lamp({ className = '' }: { className?: string }) {
+  return (
+    <span aria-hidden className={`relative inline-flex size-3 ${className}`}>
+      <span className="absolute -inset-2 rounded-full bg-lamp/30 blur-md" />
+      <span className="relative size-3 rounded-full bg-lamp" />
+    </span>
+  )
+}
+
 export function Header({ displayName, onRename }: Props) {
   const [editing, setEditing] = useState(false)
   const [draft, setDraft] = useState(displayName)
@@ -27,19 +36,22 @@ export function Header({ displayName, onRename }: Props) {
       await onRename(draft)
       setEditing(false)
     } catch {
-      setError('No se pudo guardar')
+      setError('No se pudo guardar el nombre.')
     } finally {
       setSaving(false)
     }
   }
 
   return (
-    <header className="border-b border-slate-200 bg-white">
-      <div className="mx-auto flex max-w-3xl items-center justify-between gap-4 px-4 py-3">
-        <span className="font-bold text-slate-900">Estudia ahora</span>
+    <header className="sticky top-0 z-10 border-b border-white/[0.06] bg-ink/85 backdrop-blur-md">
+      <div className="mx-auto flex max-w-xl items-center justify-between gap-3 px-4 py-3">
+        <span className="flex shrink-0 items-center gap-2.5 font-display text-lg font-bold whitespace-nowrap text-paper">
+          <Lamp />
+          Estudia ahora
+        </span>
 
         {editing ? (
-          <form onSubmit={handleSubmit} className="flex items-center gap-2">
+          <form onSubmit={handleSubmit} className="flex min-w-0 items-center gap-2">
             <input
               autoFocus
               aria-label="Tu nombre"
@@ -47,35 +59,42 @@ export function Header({ displayName, onRename }: Props) {
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
               onKeyDown={(e) => e.key === 'Escape' && setEditing(false)}
-              className="w-40 rounded-lg border border-slate-300 px-2 py-1 text-sm outline-none focus:border-indigo-500"
+              className="w-32 min-w-0 rounded-lg border border-white/10 bg-shelf-2 px-2.5 py-1.5 text-paper outline-none focus:border-lamp/70 sm:w-40"
             />
             <button
               type="submit"
               disabled={!cleanName(draft) || saving}
-              className="rounded-lg bg-indigo-600 px-3 py-1 text-sm font-medium text-white disabled:opacity-50"
+              className="rounded-lg bg-lamp px-3 py-1.5 text-sm font-bold text-ink disabled:opacity-50"
             >
               Guardar
             </button>
             <button
               type="button"
               onClick={() => setEditing(false)}
-              className="text-sm text-slate-500 hover:text-slate-700"
+              aria-label="Cancelar"
+              className="px-1 text-xl leading-none text-dim hover:text-paper"
             >
-              Cancelar
+              ×
             </button>
-            {error && <span className="text-sm text-red-600">{error}</span>}
           </form>
         ) : (
-          <div className="flex items-center gap-2 text-sm">
-            <span className="text-slate-600">
-              Hola, <strong className="text-slate-900">{displayName}</strong>
+          <button
+            onClick={startEditing}
+            title="Cambiar nombre"
+            className="group flex min-w-0 items-center gap-2 rounded-full bg-shelf py-1.5 pr-3 pl-1.5 text-paper transition hover:bg-shelf-2"
+          >
+            <span className="grid size-7 shrink-0 place-items-center rounded-full bg-lamp/15 font-bold text-lamp">
+              {displayName.charAt(0).toUpperCase()}
             </span>
-            <button onClick={startEditing} className="text-indigo-600 hover:underline">
-              Cambiar nombre
-            </button>
-          </div>
+            <span className="truncate font-semibold">{displayName}</span>
+            <svg aria-hidden viewBox="0 0 20 20" className="size-4 shrink-0 fill-dim group-hover:fill-lamp">
+              <path d="M13.6 2.6a2 2 0 0 1 2.8 0l1 1a2 2 0 0 1 0 2.8l-9.3 9.3-4 1.1a.6.6 0 0 1-.8-.7l1.1-4.1 9.2-9.4Z" />
+            </svg>
+            <span className="sr-only">Cambiar nombre</span>
+          </button>
         )}
       </div>
+      {error && <p className="mx-auto max-w-xl px-4 pb-2 text-sm text-[#ff9aa2]">{error}</p>}
     </header>
   )
 }

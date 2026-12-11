@@ -1,23 +1,60 @@
+import type { Session } from '@supabase/supabase-js'
 import { Header } from './components/Header'
 import { NameScreen } from './components/NameScreen'
+import { PublishForm } from './components/PublishForm'
+import { SessionList } from './components/SessionList'
 import { useAuth } from './hooks/useAuth'
+import { useStudySessions } from './hooks/useStudySessions'
 
 function App() {
   const { session, loading, displayName, signIn, updateName } = useAuth()
 
   if (loading) {
-    return <div className="min-h-screen bg-slate-50" />
+    return <div className="min-h-dvh" />
   }
 
   if (!session) {
     return <NameScreen onSubmit={signIn} />
   }
 
+  return <Home session={session} displayName={displayName} onRename={updateName} />
+}
+
+type HomeProps = {
+  session: Session
+  displayName: string
+  onRename: (name: string) => Promise<void>
+}
+
+function Home({ session, displayName, onRename }: HomeProps) {
+  const userId = session.user.id
+  const { sessions, loading, error, publish, join, leave, end } = useStudySessions(userId)
+
   return (
-    <div className="min-h-screen bg-slate-50">
-      <Header displayName={displayName} onRename={updateName} />
-      <main className="mx-auto max-w-3xl px-4 py-10 text-center text-slate-600">
-        Aquí aparecerán las sesiones de estudio en vivo.
+    <div className="min-h-dvh">
+      <Header displayName={displayName} onRename={onRename} />
+
+      <main className="mx-auto max-w-xl px-4 pt-8 pb-20 sm:pt-12">
+        <section className="mb-8">
+          <h1 className="font-display text-5xl leading-[1.05] font-bold tracking-tight text-paper sm:text-6xl">
+            ¿Estudiando ahora?
+          </h1>
+          <p className="mt-3 max-w-md text-xl leading-snug text-dim">
+            Publica qué y dónde, y encuentra con quién estudiar.
+          </p>
+        </section>
+
+        <PublishForm onPublish={(input) => publish(input, displayName)} />
+
+        <SessionList
+          sessions={sessions}
+          loading={loading}
+          error={error}
+          userId={userId}
+          onJoin={(id) => join(id, displayName)}
+          onLeave={leave}
+          onEnd={end}
+        />
       </main>
     </div>
   )

@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { MAX_NAME_LENGTH, cleanName } from '../hooks/useAuth'
+import { Lamp } from './Header'
 
 type Props = {
   onSubmit: (name: string) => Promise<void>
@@ -18,18 +19,23 @@ export function NameScreen({ onSubmit }: Props) {
     try {
       await onSubmit(name)
     } catch {
-      setError('No pudimos entrar. Intenta de nuevo.')
+      setError('No se pudo entrar. Revisa tu conexión e inténtalo otra vez.')
       setSending(false)
     }
   }
 
   return (
-    <main className="min-h-screen flex items-center justify-center bg-slate-50 p-6">
-      <form onSubmit={handleSubmit} className="w-full max-w-sm text-center">
-        <h1 className="text-3xl font-bold text-slate-900">Estudia con alguien ahora</h1>
-        <p className="mt-2 text-slate-600">Publica qué estás estudiando y dónde. Quien quiera, se une.</p>
+    <main className="flex min-h-dvh flex-col justify-center px-6 py-12">
+      <form onSubmit={handleSubmit} className="mx-auto w-full max-w-sm">
+        <span className="flex items-center gap-2.5 font-display text-lg font-bold text-paper">
+          <Lamp />
+          Estudia ahora
+        </span>
+        <p className="mt-6 text-xl leading-snug text-dim">
+          Publica qué estás estudiando y dónde. Quien quiera, se une.
+        </p>
 
-        <label htmlFor="name" className="mt-10 block text-xl font-semibold text-slate-800">
+        <label htmlFor="name" className="mt-12 block font-display text-5xl leading-[1.05] font-bold text-paper">
           ¿Cómo te llamas?
         </label>
         <input
@@ -40,16 +46,21 @@ export function NameScreen({ onSubmit }: Props) {
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="Tu nombre"
-          className="mt-3 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-lg text-slate-900 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+          className="mt-6 w-full rounded-2xl border border-white/10 bg-shelf-2 px-5 py-4 text-xl text-paper placeholder:text-dim/60 outline-none transition focus:border-lamp/70 focus:ring-2 focus:ring-lamp/25"
         />
         <button
           type="submit"
           disabled={!cleanName(name) || sending}
-          className="mt-4 w-full rounded-xl bg-indigo-600 px-4 py-3 text-lg font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+          className="mt-4 w-full rounded-2xl bg-lamp px-4 py-4 text-xl font-bold text-ink shadow-[0_8px_30px_-10px_rgb(255_193_69/0.6)] transition hover:bg-lamp-deep disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
         >
           {sending ? 'Entrando…' : 'Entrar'}
         </button>
-        {error && <p className="mt-3 text-sm text-red-600">{error}</p>}
+        <p className="mt-4 text-sm text-dim">Sin correo ni contraseña. Solo tu nombre.</p>
+        {error && (
+          <p role="alert" className="mt-3 text-sm text-[#ff9aa2]">
+            {error}
+          </p>
+        )}
       </form>
     </main>
   )

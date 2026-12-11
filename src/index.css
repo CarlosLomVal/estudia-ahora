@@ -1,1 +1,77 @@
 @import "tailwindcss";
+
+@theme {
+  --font-display: "Literata", Georgia, serif;
+  --font-sans: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, sans-serif;
+
+  /* Biblioteca de noche */
+  --color-ink: #12162a; /* fondo: tinta azul de noche */
+  --color-shelf: #1b2140; /* superficies: estantes */
+  --color-shelf-2: #252c50; /* superficies elevadas y campos */
+  --color-paper: #efe7d6; /* texto principal: papel */
+  --color-dim: #a3a9c6; /* texto secundario */
+  --color-lamp: #ffc145; /* acento: luz de lámpara */
+  --color-lamp-deep: #e8a21c;
+
+  --animate-lamp-on: lamp-on 1.6s ease-out both;
+  --animate-pop: pop 0.45s ease-out;
+
+  @keyframes lamp-on {
+    0% {
+      opacity: 0;
+      transform: translateY(-10px);
+      box-shadow: 0 0 0 0 rgb(255 193 69 / 0);
+    }
+    35% {
+      opacity: 1;
+      transform: translateY(0);
+      box-shadow: 0 0 0 1px rgb(255 193 69 / 0.7), 0 0 48px -6px rgb(255 193 69 / 0.55);
+    }
+    100% {
+      box-shadow: 0 0 0 1px rgb(255 193 69 / 0), 0 0 48px -6px rgb(255 193 69 / 0);
+    }
+  }
+
+  @keyframes pop {
+    0% {
+      transform: scale(1);
+    }
+    40% {
+      transform: scale(1.35);
+      color: var(--color-lamp);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+}
+
+html {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  /* Un halo de lámpara muy tenue arriba de la página */
+  background:
+    radial-gradient(120% 60% at 50% -10%, rgb(255 193 69 / 0.09), transparent 60%),
+    var(--color-ink);
+  min-height: 100dvh;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-lamp);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
