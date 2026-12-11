@@ -31,11 +31,14 @@ export function NameScreen({ onSubmit }: Props) {
           <Lamp />
           Estudia ahora
         </span>
-        <p className="mt-6 text-xl leading-snug text-dim">
-          Publica qué estás estudiando y dónde. Quien quiera, se une.
+        <h1 className="mt-10 font-display text-5xl leading-[1.05] font-bold tracking-tight text-paper">
+          Nadie debería estudiar solo.
+        </h1>
+        <p className="mt-4 text-xl leading-snug text-dim">
+          Publica qué estudias y dónde. Alguien se une en segundos.
         </p>
 
-        <label htmlFor="name" className="mt-12 block font-display text-5xl leading-[1.05] font-bold text-paper">
+        <label htmlFor="name" className="mt-12 block font-display text-3xl font-semibold text-paper">
           ¿Cómo te llamas?
         </label>
         <input
@@ -46,7 +49,7 @@ export function NameScreen({ onSubmit }: Props) {
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="Tu nombre"
-          className="mt-6 w-full rounded-2xl border border-white/10 bg-shelf-2 px-5 py-4 text-xl text-paper placeholder:text-dim/60 outline-none transition focus:border-lamp/70 focus:ring-2 focus:ring-lamp/25"
+          className="mt-4 w-full rounded-2xl border border-white/10 bg-shelf-2 px-5 py-4 text-xl text-paper placeholder:text-dim/60 outline-none transition focus:border-lamp/70 focus:ring-2 focus:ring-lamp/25"
         />
         <button
           type="submit"

@@ -44,10 +44,10 @@ function Home({ session, displayName, onRename }: HomeProps) {
       <main className="mx-auto max-w-xl px-4 pt-8 pb-20 sm:pt-12">
         <section className="mb-8">
           <h1 className="font-display text-5xl leading-[1.05] font-bold tracking-tight text-paper sm:text-6xl">
-            ¿Estudiando ahora?
+            Nadie debería estudiar solo.
           </h1>
           <p className="mt-3 max-w-md text-xl leading-snug text-dim">
-            Publica qué y dónde, y encuentra con quién estudiar.
+            Publica qué estudias y dónde. Alguien se une en segundos.
           </p>
         </section>
 
