@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import { formatClock, formatRemaining, subjectColor } from '../lib/format'
 import type { StudySession } from '../hooks/useStudySessions'
 
@@ -12,8 +12,18 @@ type Props = {
   onEnd: () => Promise<void>
 }
 
+const HIGHLIGHT_MS = 6000
+
 export function SessionCard({ session, userId, now, fresh, onJoin, onLeave, onEnd }: Props) {
   const [busy, setBusy] = useState(false)
+
+  // Una sesión que llega en vivo se resalta unos segundos para que se note.
+  const [highlighted, setHighlighted] = useState(fresh)
+  useEffect(() => {
+    if (!fresh) return
+    const id = setTimeout(() => setHighlighted(false), HIGHLIGHT_MS)
+    return () => clearTimeout(id)
+  }, [fresh])
   const [error, setError] = useState<string | null>(null)
 
   const color = subjectColor(session.subject)
@@ -45,7 +55,9 @@ export function SessionCard({ session, userId, now, fresh, onJoin, onLeave, onEn
   return (
     <article
       style={{ '--subject': color } as CSSProperties}
-      className={`relative overflow-hidden rounded-2xl border bg-shelf pl-5 ${
+      className={`relative overflow-hidden rounded-2xl border bg-shelf pl-5 outline-2 outline-offset-2 transition-[outline-color] duration-1000 ${
+        highlighted ? 'outline-lamp/80' : 'outline-transparent'
+      } ${
         joined ? 'border-lamp/40' : 'border-white/[0.06]'
       } ${fresh ? 'animate-lamp-on' : ''}`}
     >
@@ -61,6 +73,11 @@ export function SessionCard({ session, userId, now, fresh, onJoin, onLeave, onEn
           <h3 className="font-display text-[1.75rem] leading-tight font-semibold text-(--subject) break-words">
             {session.subject}
           </h3>
+          {highlighted && !joined && (
+            <span className="mt-1.5 shrink-0 animate-pulse rounded-full bg-lamp px-2.5 py-1 text-xs font-bold text-ink">
+              Nueva
+            </span>
+          )}
           {joined && (
             <span className="mt-1.5 shrink-0 rounded-full bg-lamp/15 px-2.5 py-1 text-xs font-bold text-lamp">
               Estás dentro
